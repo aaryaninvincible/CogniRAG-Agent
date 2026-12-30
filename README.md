@@ -1,18 +1,18 @@
-# 🧠 CogniRAG Agent — Production Agentic RAG System
+# CogniRAG Agent
 
-[![FastAPI](https://img.shields.io/badge/FastAPI-0.110+-009688?style=flat-square&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com)
-[![Python](https://img.shields.io/badge/Python-3.11%20%7C%203.12%20%7C%203.13-3776AB?style=flat-square&logo=python&logoColor=white)](https://python.org)
-[![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?style=flat-square&logo=docker&logoColor=white)](https://docker.com)
-[![PyTest](https://img.shields.io/badge/Tests-16%20Passed-brightgreen?style=flat-square&logo=pytest&logoColor=white)](https://pytest.org)
-[![Hit Rate @ K](https://img.shields.io/badge/Hit%20Rate%40K-100.0%25-brightgreen?style=flat-square)](#evaluation-benchmark-suite)
-[![MRR](https://img.shields.io/badge/MRR-1.000-brightgreen?style=flat-square)](#evaluation-benchmark-suite)
-[![License](https://img.shields.io/badge/License-MIT-blue?style=flat-square)](LICENSE)
+A Python and FastAPI system for answering questions over documents. CogniRAG combines exact keyword matches with semantic search, then uses reciprocal rank fusion to order the results.
 
-**CogniRAG Agent** is an enterprise-grade autonomous Retrieval-Augmented Generation (RAG) and AI agent platform. Engineered from the ground up for transparency, security, and low latency, it combines **hierarchical semantic document ingestion**, **hybrid retrieval (dense vector cosine similarity + Okapi BM25 sparse keyword search with Reciprocal Rank Fusion)**, an **extensible tool-calling registry**, a **ReAct reasoning loop with step-by-step observable traces**, an automated **golden evaluation benchmark suite**, and **5 in-depth failure mode diagnostics with engineered mitigations**.
+[Application](cogni_rag/) · [Sample documents](sample_data/) · [Evaluation](evaluation/) · [Tests](tests/)
 
----
+## Follow a question through the system
 
-## 📸 Production Showcase & Live Screenshots
+1. Ingest a document and split it into related sections.
+2. Retrieve candidate passages with BM25 and dense vectors. Compare the ranking for a precise identifier with the ranking for a paraphrased question.
+3. Inspect the agent trace to see which tools ran and which passages support the answer.
+
+The benchmark results below describe the included evaluation set. Measure retrieval again on your own documents before choosing a configuration.
+
+## Interface and agent traces
 
 ### 1. Autonomous ReAct Reasoning Trace & Grounding Verification (`http://localhost:8080/`)
 *Live step-by-step Thought $\rightarrow$ Action $\rightarrow$ Observation reasoning trajectory, tool invocations, and post-flight grounding verification badges.*
